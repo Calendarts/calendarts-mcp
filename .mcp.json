@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "calendarts": {
+      "type": "http",
+      "url": "https://api.calendarts.com/mcp",
+      "headers": { "Authorization": "Bearer ${CALENDARTS_API_KEY}" }
+    }
+  }
+}

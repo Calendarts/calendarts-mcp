@@ -1,0 +1,6 @@
+{
+  "name": "calendarts",
+  "description": "Darts data for Claude Code: the Calendarts MCP server and a skill for the API",
+  "owner": { "name": "Calendarts", "url": "https://calendarts.com" },
+  "plugins": [{ "name": "calendarts", "source": "./", "description": "Darts results, throws, statistics, rankings and forecasts over MCP, and a skill for writing programs with the API" }]
+}
