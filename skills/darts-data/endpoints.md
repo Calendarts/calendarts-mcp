@@ -32,13 +32,16 @@ Tournaments with format, draw, prize money, TV channels and title chances.
 - `GET /v1/events/{event}/prize-money`: Prize money. What each round pays and what every player has for certain. While an event runs, whoever is still in has the money of the round they have reached.
 - `GET /v1/events/{event}/channels`: TV and streams by country. Who shows an event where, for 80 countries. Kept by hand, every entry with its source; last checked on 2026-12-25. An empty list means that we do not know of a broadcaster, not that there is none. Parameters: country.
 - `GET /v1/series`: The events that come every year. What each one is, how it is played, and whether it counts for the world ranking.
-- `GET /v1/series/{series}`: Every winner of an event. All editions of one event with winner, runner-up and the score of the final, and who won it most often.
+- `GET /v1/series/{series}`: Every winner of an event. The editions of one event with winner, runner-up and the score of the final, the newest first, and who won it most often. `most_titles` counts all years, also when `editions` is cut. A title of the Premier League is its finals night; the nights before it are editions too. Parameters: year.
 - `GET /v1/venues`: Venues. Halls where the PDC has played at least twice or will play, the busiest first. Parameters: q.
+- `GET /v1/events/{event}/players`: Who is in it. The field of an event: every player with the place in the world ranking and in our form rating, how far they came, and who is still in. Those who came furthest stand first, then by world ranking. Empty until the draw or the first matches are known. Parameters: still_in, country.
+- `GET /v1/events/{event}/path/{player}`: The road to the title. Whom a player would meet on the way to the final: for every round still to be won the possible opponents, how likely each of them is, and the chance to beat them. Worked out from the draw and our form rating, new after every match. `null` when the draw is not made, when there is a new draw after every round, or when the event is over.
 
 ## Matches
 
 Results, legs, every visit and dart, and win chances.
 
+- `GET /v1/schedule`: Who plays today, when and where to watch. One day of darts in order of play: every professional event with its sessions, the starting times on your clock, results as they come, and with `country` who shows it there. `next_day` says when darts goes on, so an empty day has an answer too. Matches after the first of a session start when the one before is over, so their times are an estimate. Parameters: date, timezone, country.
 - `GET /v1/matches`: List matches. Results and fixtures by day, event, player or pair. Without any of these it answers with the matches of yesterday, today and tomorrow. A span of days can be 92 days long, unless there is a player or an event as well. Parameters: from, to, event, series, player, opponent, status, level, order.
 - `GET /v1/live`: What is on now. Matches being played, what comes next, and what ended in the last six hours. A result is here two to thirteen minutes after the last dart; between matches ask once a minute, more often brings nothing new. A webhook for `match.finished` saves you the asking.
 - `GET /v1/matches/{match}`: One match. The result with both averages, the score of each set, what was at stake, and how many independent sources agree on it.
@@ -53,7 +56,7 @@ Results, legs, every visit and dart, and win chances.
 Profiles, figures per year, doubles, checkouts, form and titles.
 
 - `GET /v1/players`: List and search players. About twenty thousand professionals, past and present, the best earners first. Players who are known only from leagues are private people and not in it. Parameters: q, country, tour_card, left_handed, sort.
-- `GET /v1/players/{player}`: One player. Who it is and where they stand: nickname, walk-on song, darts, Tour Card years, places in all rankings, titles, nine-darters, form. The birthday of anybody under 18 is left out.
+- `GET /v1/players/{player}`: One player. Who it is and where they stand: next match, nickname, walk-on song, darts, Tour Card years, places in all rankings, titles, nine-darters, form. The birthday of anybody under 18 is left out.
 - `GET /v1/players/{player}/stats`: Figures by year. Results, averages, first nine, holds and breaks, 180s and checkouts for every calendar year, and all years together. Professional and amateur events are never added up. Parameters: year.
 - `GET /v1/players/{player}/form`: Form. The last professional matches, the run a player is on, how the average moves, and where our form rating has them. The rating comes from results alone and checks its own forecasts, see /rankings/form. Parameters: last.
 - `GET /v1/players/{player}/doubles`: Doubles. How often each double is tried and hit, beside all professionals together. A dart counts as thrown at a double when the player could have won the leg with it there, wherever it landed. Only from matches with single darts.
@@ -65,6 +68,9 @@ Profiles, figures per year, doubles, checkouts, form and titles.
 - `GET /v1/players/{player}/media`: Free photos. Freely licensed photos from Wikimedia Commons with author and licence. You may use them when you name both. Official photos belong to the PDC and are not part of the API.
 - `GET /v1/head-to-head/{player}/{opponent}`: Head-to-head. Two players side by side: every professional match they played against each other, form, ranking, averages, and who would win today over eleven legs.
 - `GET /v1/predict`: Predict any match. Two players and a format: the chance of each, the likely final scores and the expected length. Works for pairings that were never played. Both need 30 professional matches in our ratings and one in the last two years. Parameters: player (needed), opponent (needed), best_of, unit.
+- `GET /v1/players/{player}/clutch`: Under pressure. How a player does when it is close: matches that went to the last leg or set, comebacks from three or more legs behind and leads of three lost, wins without losing a leg or set, and the same against them. All professional matches with a score; comebacks only from matches in legs whose legs we know one by one. Parameters: year.
+- `GET /v1/compare`: Compare players. Two to six players side by side in one answer: ranking, prize money, form, titles, nine-darters, and the figures of this season and of the whole career. For two of them and their meetings see /head-to-head. Parameters: players (needed).
+- `GET /v1/walk-on-songs`: Walk-on songs. What is played when a player walks on, for everybody of the tour whose song we know, the best earners first. Parameters: q, country.
 
 ## Rankings
 
@@ -81,20 +87,23 @@ The official lists, the live ranking, the Tour Card race and our form rating.
 
 Leaderboards, records, checkouts and averages of the tour.
 
-- `GET /v1/leaderboards/{measure}`: Leaderboards. The best of a year, or of all years, by one of eleven measures. Events of the PDC. Measures from throws count only matches whose throws we have; `matches` says how many that are. Parameters: year, min_matches.
+- `GET /v1/leaderboards/{measure}`: Leaderboards. The best of a year, or of all years, by one of eleven measures. Events of the PDC. Measures from throws count only matches whose throws we have; `matches` says how many that are. Parameters: year, min_matches, tour_card, country.
 - `GET /v1/leaderboards/doubles/{double}`: Best on a double. Who hits this double most often, of all professionals who tried it at least 40 times. All years together. Parameters: min_thrown.
-- `GET /v1/records/{record}`: Records. `nine-darters`: Every perfect leg whose throws we have, newest first. `checkouts-of-170`: Every time the highest finish was hit, newest first. `averages`: In matches of six won legs or three won sets at least. `most-maximums`: By one player in one match.
+- `GET /v1/records/{record}`: Records. `nine-darters`: Every perfect leg whose throws we have, newest first. `checkouts-of-170`: Every time the highest finish was hit, as far as we have the throws, newest first. `averages`: The sixty best, in matches of six won legs or three won sets at least. `most-maximums`: The forty best of one player in one match. Parameters: player, year.
 - `GET /v1/records/careers`: Careers. The forty players with the most titles and the forty with the most nine-darters, as the PDC counts them. Parameters: by.
 - `GET /v1/checkouts`: The checkout table. Every score from 2 to 170: the usual way to finish it, and how often professionals and amateurs really do, counted from all throws we have.
 - `GET /v1/checkouts/{left}`: One checkout. How to finish a score, how often it works, and where the first dart of professionals lands.
 - `GET /v1/averages/{average}`: How good is an average?. Where a three-dart average stands among professionals and among league players, for "you throw better than 62% of league players". Every player with at least 600 darts counts once.
 - `GET /v1/countries`: Countries. Every nation with professionals: how many, how many hold a Tour Card or stand in the top 64, and the best one. Codes are ISO 3166; England, Scotland, Wales and Northern Ireland play for themselves.
+- `GET /v1/on-this-day`: On this day. What happened on a day of the year: big finals of the PDC, nine-darters whose throws we have, and birthdays of players. Something to post every morning. Birthdays of anybody under 18 are left out. Parameters: day.
+- `GET /v1/seasons/{year}`: A year in numbers. One year of the PDC on one page: who won the big events, who won most, the best averages, most 180s and wins, and every nine-darter whose throws we have.
+- `GET /v1/glossary`: The words of darts. What checkout, bogey number, Tour Card or madhouse mean, in plain English. For tooltips, for newcomers, and for programs that have to explain darts. Parameters: q.
 
 ## Tools
 
 Search, changes, coverage and your use.
 
-- `GET /v1/search`: Search. Players, events and series by a part of their name. The quickest way from a name to a number. Parameters: q (needed).
+- `GET /v1/search`: Search. Players, events and series by words of their name, events also by year, venue and city: `littler`, `uk open 2025`, `alexandra palace`. The quickest way from a name to a number. Parameters: q (needed).
 - `GET /v1/changes`: What changed. Everything that happened, in the order we noticed it, for thirty days. Remember `page.next` and ask with it again: you get only what is new, and nothing twice. The same comes by webhook. Kinds: `match.scheduled` (Both players of a match ahead are known, or one of them changed), `match.moved` (A match ahead has another starting time), `match.started` (A match has begun, by the schedule or because the source says so), `match.finished` (A match has its result), `match.corrected` (The result of a finished match changed), `match.cancelled` (A match will not be played), `match.nine_darter` (Somebody won a leg with nine darts. Comes with the throws, some time after the result), `event.finished` (An event has a winner), `ranking.updated` (The PDC published a new list). Parameters: kind, since.
 - `GET /v1/coverage`: What we have. Year by year how many events and matches there are, and for how many of them averages, visits and single darts are known. The archive is still being filled, so these numbers grow; each year is counted once a week. Leagues and clubs are not in it.
 - `GET /v1/usage`: Your use. Your plan, and how much of this month is used. Asking counts as a request too.
