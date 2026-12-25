@@ -1,6 +1,6 @@
 {
   "name": "calendarts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Darts data from calendarts.com: results, throws, statistics, rankings and forecasts.",
   "mcpServers": { "calendarts": { "httpUrl": "https://api.calendarts.com/mcp", "headers": { "Authorization": "Bearer ${CALENDARTS_API_KEY}" } } }
 }

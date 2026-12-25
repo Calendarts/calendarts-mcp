@@ -23,7 +23,7 @@
 
 Tournaments with format, draw, prize money, TV channels and title chances.
 
-- `GET /v1/events`: List events. Every tournament since 1992: majors, Premier League nights, European Tour, floor events, women, MODUS, seniors and the federations. Without days it begins today and goes forward; with `when=over` it goes back from today. Parameters: when, from, to, series, kind, level, televised, ranked, q.
+- `GET /v1/events`: List events. Every tournament since 1992: majors, Premier League nights, European Tour, floor events, women, MODUS, seniors and the federations. Without days it begins today and goes forward; with `when=over` it goes back from today. Parameters: when, from, to, series, kind, level, televised, ranked, country, q.
 - `GET /v1/events/{event}`: One event. Everything around one tournament: place, prize fund, the format and the prize money of each round, how far it is, and the next match.
 - `GET /v1/events/{event}/matches`: Matches of an event. In the order of play. Parameters: round.
 - `GET /v1/events/{event}/draw`: The draw. The knockout as a tree and the tables of the groups. In `knockout`, matches 2k and 2k+1 of one round lead to match k of the next, so a bracket can be painted without any further thought. It is `null` where nothing can be drawn: at the UK Open there is a new draw after every round.
@@ -42,7 +42,7 @@ Tournaments with format, draw, prize money, TV channels and title chances.
 Results, legs, every visit and dart, and win chances.
 
 - `GET /v1/schedule`: Who plays today, when and where to watch. One day of darts in order of play: every professional event with its sessions, the starting times on your clock, results as they come, and with `country` who shows it there. `next_day` says when darts goes on, so an empty day has an answer too. Matches after the first of a session start when the one before is over, so their times are an estimate. Parameters: date, timezone, country.
-- `GET /v1/matches`: List matches. Results and fixtures by day, event, player or pair. Without any of these it answers with the matches of yesterday, today and tomorrow. A span of days can be 92 days long, unless there is a player or an event as well. Parameters: from, to, event, series, player, opponent, status, level, order.
+- `GET /v1/matches`: List matches. Results and fixtures by day, event, player or pair. Without any of these it answers with the matches of yesterday, today and tomorrow. A span of days can be 92 days long, unless there is a player or an event as well. Parameters: from, to, event, series, player, opponent, round, kind, status, level, order.
 - `GET /v1/live`: What is on now. Matches being played, what comes next, and what ended in the last six hours. A result is here two to thirteen minutes after the last dart; between matches ask once a minute, more often brings nothing new. A webhook for `match.finished` saves you the asking.
 - `GET /v1/matches/{match}`: One match. The result with both averages, the score of each set, what was at stake, and how many independent sources agree on it.
 - `GET /v1/matches/{match}/legs`: Leg by leg. Who began and who won each leg, in how many darts, with which checkout, and what the loser missed.

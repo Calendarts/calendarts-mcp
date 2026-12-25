@@ -1,7 +1,7 @@
 {
   "name": "calendarts",
   "description": "Darts data for AI programs: PDC results since 1992, every visit and dart, player statistics, checkouts, rankings and forecasts.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Calendarts", "url": "https://calendarts.com" },
   "homepage": "https://calendarts.com/developers",
   "repository": "https://github.com/Calendarts/calendarts-mcp",

@@ -14,8 +14,9 @@ All endpoints with their parameters: [endpoints.md](endpoints.md). Every field: 
 
 ## What to know first
 
-- Names work: `luke-littler`, `world-matchplay-2026`. A series alone, `world-championship`, is the edition that is running, next or last. When a name is not found, use search.
+- Names work: `luke-littler`, `world-matchplay-2026`, `german-darts-championship-2026`. A series alone, `world-championship`, is the edition that is running, next or last. The World Championship goes by the year of its final. When a name is not found, use search.
 - A match has two `sides`, always in the same order. `winner` is 1 or 2.
+- Over MCP the answers are shorter than over HTTP: a player is a name, a score is `11-7` in the order of `players`, money has its sign, and a field that is missing is not known.
 - `null` means "not known". Say so. Never fill it in from memory, and never work out a leg order from a final score.
 - Every figure is professional or amateur, and many say how many matches they are counted from (`counted`, `matches_with_throws`). Pass that on.
 - Shares go from 0 to 1, times are UTC, money is in pounds.
@@ -26,11 +27,14 @@ All endpoints with their parameters: [endpoints.md](endpoints.md). Every field: 
 
 | Question | Endpoint |
 |---|---|
-| Who plays, what was the result | `/live`, `/matches`, `/events/{event}/matches` |
+| Who plays today, when, on which channel | `/schedule?country=DE&timezone=Europe/Berlin` |
+| What is on now, what was the result | `/live`, `/matches`, `/events/{event}/matches` |
+| All finals of a player, won and lost | `/matches?player=…&round=Final&kind=major` |
 | How did a match go | `/matches/{match}`, then `/legs`, `/visits`, `/win-chance` |
-| Who will win | `/matches/{match}/preview`, `/predict`, `/events/{event}/forecast` |
+| Who will win | `/matches/{match}/preview`, `/predict`, `/events/{event}/forecast`, `/events/{event}/path/{player}` |
 | How good is a player | `/players/{player}`, then `/stats`, `/form`, `/doubles`, `/checkouts`, `/board` |
-| Two players | `/head-to-head/{player}/{opponent}` |
+| Two players, several players | `/head-to-head/{player}/{opponent}`, `/compare?players=…` |
+| How good is an average, how to finish a score | `/averages/{average}`, `/checkouts/{left}` |
 | Best of a year, records | `/leaderboards/{measure}`, `/records/{record}` |
 | Rankings, Tour Cards | `/rankings/{ranking}`, `/rankings/live`, `/rankings/tour-cards` |
 | Where to watch | `/events/{event}/channels?country=GB` |
