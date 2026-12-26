@@ -66,6 +66,6 @@ In Claude Code they are commands, elsewhere you choose them from the menu of the
 
 ## Good to know
 
-Everything the [API](https://api.calendarts.com/docs) has is there as a tool. One call is one request of your account: 60 a minute and 50,000 a month, free of charge. A wrong key is refused when you connect.
+Everything the [API](https://api.calendarts.com/docs) has is there as a tool. One call is one request of your account. The free plan has 100 a month, and [plans with more](https://calendarts.com/developers) begin at $19 a month. A wrong key is refused when you connect.
 
 Calendarts is independent and does not belong to the PDC, the WDF or any other tour. Forecasts and odds are for information, not advice to bet. The code here is under the MIT licence.
