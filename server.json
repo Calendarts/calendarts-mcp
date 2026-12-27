@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.calendarts/darts",
+  "title": "Calendarts Darts",
+  "description": "Darts results, statistics, single darts, rankings, TV channels and win chances.",
+  "version": "1.0.0",
+  "websiteUrl": "https://calendarts.com/darts-api/mcp",
+  "repository": { "url": "https://github.com/Calendarts/calendarts-mcp", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.calendarts.com/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer and your key, free at https://calendarts.com/account/api", "isRequired": true, "isSecret": true }]
+    }
+  ]
+}
