@@ -3,7 +3,7 @@
   "description": "Darts data for AI programs: PDC results since 1992, every visit and dart, player statistics, checkouts, rankings and forecasts.",
   "version": "1.1.0",
   "author": { "name": "Calendarts", "url": "https://calendarts.com" },
-  "homepage": "https://calendarts.com/developers",
+  "homepage": "https://calendarts.com/darts-api",
   "repository": "https://github.com/Calendarts/calendarts-mcp",
   "license": "MIT",
   "keywords": ["darts", "darts-api", "pdc", "mcp", "sports-data", "statistics"]

@@ -1,4 +1,4 @@
-# Calendarts for AI programs
+# Darts MCP server: Calendarts for AI programs
 
 Ask Claude about darts and get an answer from real data: who plays tonight and on which channel, who wins the title, every dart of a final, how good your own average is. PDC results since 1992, every visit and dart where a source has them, player statistics, checkouts, rankings, TV channels and forecasts, over the [Model Context Protocol](https://modelcontextprotocol.io).
 
@@ -35,6 +35,17 @@ claude mcp add --transport http calendarts https://api.calendarts.com/mcp --head
 { "mcpServers": { "calendarts": { "url": "https://api.calendarts.com/mcp", "headers": { "Authorization": "Bearer YOUR_KEY" } } } }
 ```
 
+## VS Code
+
+`.vscode/mcp.json`. It asks for the key once and keeps it:
+
+```json
+{
+  "inputs": [{ "id": "calendarts", "type": "promptString", "description": "Calendarts API key", "password": true }],
+  "servers": { "calendarts": { "type": "http", "url": "https://api.calendarts.com/mcp", "headers": { "Authorization": "Bearer ${input:calendarts}" } } }
+}
+```
+
 ## Gemini CLI
 
 ```bash
@@ -66,6 +77,6 @@ In Claude Code they are commands, elsewhere you choose them from the menu of the
 
 ## Good to know
 
-Everything the [API](https://api.calendarts.com/docs) has is there as a tool. One call is one request of your account. The free plan has 100 a month, and [plans with more](https://calendarts.com/developers) begin at $19 a month. A wrong key is refused when you connect.
+Everything the [API](https://api.calendarts.com/docs) has is there as a tool. One call is one request of your account. The free plan has 100 a month, and [plans with more](https://calendarts.com/darts-api) begin at $19 a month. A wrong key is refused when you connect.
 
 Calendarts is independent and does not belong to the PDC, the WDF or any other tour. Forecasts and odds are for information, not advice to bet. The code here is under the MIT licence.
